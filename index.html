@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deschutes County Citizens' Initiative Review | Deliberative Democracy for Central Oregon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --juniper: #4A6741;
+      --juniper-light: #6B8B62;
+      --sunset-orange: #D4763A;
+      --sunset-gold: #E8A94C;
+      --high-desert: #C9B896;
+      --sand-warm: #E8DED0;
+      --sand-light: #F7F3ED;
+      --obsidian: #2A2D34;
+      --slate: #4A5568;
+      --sky-clear: #87CEEB;
+      --sky-dusk: #5D7A99;
+      --pumice: #9B8E7E;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--sand-light);
+      color: var(--obsidian);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Section - Cascade Mountain sunset panorama */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: linear-gradient(180deg, 
+        var(--sky-clear) 0%, 
+        var(--sky-dusk) 25%,
+        var(--sunset-gold) 50%,
+        var(--sunset-orange) 70%,
+        var(--juniper) 90%,
+        var(--obsidian) 100%
+      );
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 0 180px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 10px 24px;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      margin-bottom: 24px;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      max-width: 750px;
+      margin: 0 auto 45px;
+      opacity: 0.95;
+      font-weight: 500;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      flex-wrap: wrap;
+      margin-bottom: 45px;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      display: block;
+      text-shadow: 0 2px 15px rgba(0,0,0,0.2);
+    }
+
+    .hero-stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 36px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--sunset-orange);
+    }
+
+    .btn-white:hover {
+      background: var(--sand-warm);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: white;
+    }
+
+    /* Cascade Mountain Silhouette */
+    .cascade-silhouette {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 5;
+    }
+
+    .cascade-silhouette svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Section Styles */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-juniper {
+      background: linear-gradient(180deg, var(--juniper-light) 0%, var(--juniper) 100%);
+      color: white;
+    }
+
+    .section-sand {
+      background: var(--sand-warm);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      color: var(--obsidian);
+      margin-bottom: 16px;
+    }
+
+    .section-juniper .section-header h2 {
+      color: white;
+    }
+
+    .section-header p {
+      font-size: 1.15rem;
+      color: var(--slate);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .section-juniper .section-header p {
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* Success Story - Civic Assembly */
+    .success-banner {
+      background: linear-gradient(135deg, var(--sunset-orange) 0%, var(--sunset-gold) 100%);
+      border-radius: 24px;
+      padding: 55px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+
+    .success-banner::before {
+      content: '🎉';
+      font-size: 8rem;
+      position: absolute;
+      top: -20px;
+      right: 30px;
+      opacity: 0.15;
+    }
+
+    .success-banner h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .success-banner p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 16px;
+      max-width: 800px;
+    }
+
+    .success-highlights {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .success-highlight {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 20px 28px;
+      border-radius: 12px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .success-highlight-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .success-highlight-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: white;
+      border-radius: 20px;
+      padding: 45px;
+      margin: 40px 0;
+      position: relative;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+    }
+
+    .quote-box::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 10rem;
+      position: absolute;
+      top: -30px;
+      left: 30px;
+      color: var(--high-desert);
+      opacity: 0.4;
+      line-height: 1;
+    }
+
+    .quote-box blockquote {
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--obsidian);
+      position: relative;
+      z-index: 2;
+      margin-bottom: 20px;
+    }
+
+    .quote-attribution {
+      font-weight: 600;
+      color: var(--sunset-orange);
+    }
+
+    /* What is CIR Grid */
+    .cir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .cir-card {
+      background: white;
+      border-radius: 20px;
+      padding: 38px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+      border: 1px solid var(--sand-warm);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cir-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 45px rgba(0,0,0,0.1);
+    }
+
+    .cir-card-icon {
+      width: 65px;
+      height: 65px;
+      background: linear-gradient(135deg, var(--juniper-light) 0%, var(--juniper) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      font-size: 1.8rem;
+    }
+
+    .cir-card h4 {
+      font-size: 1.3rem;
+      color: var(--obsidian);
+      margin-bottom: 14px;
+    }
+
+    .cir-card p {
+      color: var(--slate);
+      font-size: 1rem;
+    }
+
+    /* Evidence Section */
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      margin-top: 45px;
+    }
+
+    .evidence-stat {
+      background: rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .evidence-stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .evidence-stat-label {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    /* County Proposal */
+    .proposal-intro {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 50px;
+    }
+
+    .proposal-intro p {
+      font-size: 1.15rem;
+      color: var(--slate);
+    }
+
+    .proposal-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .proposal-card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+    }
+
+    .proposal-card.current {
+      border: 2px solid var(--sand-warm);
+    }
+
+    .proposal-card.proposed {
+      border: 3px solid var(--juniper);
+      background: linear-gradient(180deg, white 0%, rgba(74,103,65,0.08) 100%);
+    }
+
+    .proposal-card h4 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proposal-card .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--sand-warm);
+    }
+
+    .proposal-card .stat-row:last-child {
+      border-bottom: none;
+      padding-top: 20px;
+      margin-top: 10px;
+      border-top: 2px solid var(--high-desert);
+    }
+
+    .proposal-card .stat-label {
+      color: var(--slate);
+    }
+
+    .proposal-card .stat-value {
+      font-weight: 700;
+      color: var(--obsidian);
+    }
+
+    .proposal-card .stat-value.highlight {
+      color: var(--juniper);
+      font-size: 1.15rem;
+    }
+
+    .proposal-result {
+      background: var(--juniper);
+      color: white;
+      border-radius: 16px;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .proposal-result p {
+      font-size: 1.3rem;
+      font-weight: 600;
+    }
+
+    /* Why Section */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .why-box {
+      padding: 40px;
+      border-radius: 20px;
+    }
+
+    .why-problem {
+      background: var(--sand-warm);
+    }
+
+    .why-solution {
+      background: linear-gradient(135deg, var(--juniper-light) 0%, var(--juniper) 100%);
+      color: white;
+    }
+
+    .why-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .why-box ul {
+      list-style: none;
+    }
+
+    .why-box li {
+      padding: 12px 0;
+      padding-left: 32px;
+      position: relative;
+      font-size: 1.05rem;
+    }
+
+    .why-problem li::before {
+      content: '✗';
+      position: absolute;
+      left: 0;
+      color: var(--sunset-orange);
+      font-weight: bold;
+    }
+
+    .why-solution li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--sunset-gold);
+      font-weight: bold;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 45px 0;
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 20px 26px;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: var(--obsidian);
+      color: white;
+      font-weight: 600;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background: var(--sand-light);
+    }
+
+    .comparison-table td {
+      font-size: 0.95rem;
+    }
+
+    .comparison-table .check {
+      color: var(--juniper);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    .comparison-table .cross {
+      color: var(--sunset-orange);
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    /* Implementation */
+    .implementation-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+    }
+
+    .implementation-step {
+      background: white;
+      border-radius: 18px;
+      padding: 35px;
+      border-left: 5px solid var(--sunset-orange);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    }
+
+    .implementation-step .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: var(--sunset-orange);
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 40px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .implementation-step h4 {
+      font-size: 1.15rem;
+      color: var(--obsidian);
+      margin-bottom: 12px;
+    }
+
+    .implementation-step p {
+      color: var(--slate);
+      font-size: 0.95rem;
+    }
+
+    /* Research */
+    .research {
+      background: var(--obsidian);
+      color: white;
+      padding: 70px 0;
+    }
+
+    .research-sources h4 {
+      font-size: 1.5rem;
+      margin-bottom: 28px;
+      color: var(--high-desert);
+    }
+
+    .research-sources ul {
+      list-style: none;
+    }
+
+    .research-sources li {
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .research-sources a {
+      color: var(--juniper-light);
+      text-decoration: none;
+    }
+
+    .research-sources a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: #1a1c20;
+      color: white;
+      padding: 45px 0;
+      text-align: center;
+    }
+
+    footer p {
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--juniper-light);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .proposal-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      section {
+        padding: 65px 0;
+      }
+
+      .hero {
+        padding: 60px 0 140px;
+      }
+
+      .success-banner {
+        padding: 40px 28px;
+      }
+
+      .hero-stats {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero with Cascade sunset -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="hero-badge">🏔️ Building on the Civic Assembly's Success</span>
+      <h1>Citizens' Initiative Review<br>for Deschutes County</h1>
+      <p class="hero-subtitle">
+        Extend our momentum from the 2024 Youth Homelessness Civic Assembly to every county ballot measure—giving voters trusted, neighbor-to-neighbor guidance.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-value">30</span>
+          <span class="hero-stat-label">randomly selected residents</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">23</span>
+          <span class="hero-stat-label">consensus recommendations</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">75%+</span>
+          <span class="hero-stat-label">supermajority support</span>
+        </div>
+      </div>
+      <div class="cta-buttons">
+        <a href="mailto:cshentrup@gmail.com" class="btn btn-white">Get Involved</a>
+        <a href="#research" class="btn btn-outline">Read the Research</a>
+      </div>
+    </div>
+
+    <!-- Cascade Mountain Silhouette -->
+    <div class="cascade-silhouette">
+      <svg viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mountainGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#2A2D34;stop-opacity:0.9" />
+            <stop offset="100%" style="stop-color:#2A2D34;stop-opacity:1" />
+          </linearGradient>
+        </defs>
+        <!-- Distant mountains - Three Sisters silhouette -->
+        <path fill="rgba(42,45,52,0.5)" d="
+          M0,280 L0,200
+          L100,195 L200,180 L280,120 L320,125 L360,80 L400,85 L440,50 L460,55 L480,70
+          L520,65 L560,40 L580,45 L600,60 L640,55 L680,85 L720,80 L760,110
+          L800,105 L840,70 L860,75 L880,50 L900,55 L920,70 L960,65 L1000,100
+          L1040,95 L1080,130 L1120,125 L1160,160 L1200,155 L1240,180 L1280,175
+          L1320,190 L1360,185 L1400,200 L1440,195
+          L1440,280 Z
+        "/>
+        <!-- Foreground ridge -->
+        <path fill="url(#mountainGradient)" d="
+          M0,280 L0,230
+          L80,225 L160,210 L240,215 L320,195 L400,200 L480,180 L560,185
+          L640,170 L720,175 L800,160 L880,165 L960,150 L1040,155
+          L1120,165 L1200,160 L1280,175 L1360,170 L1440,185
+          L1440,280 Z
+        "/>
+        <!-- Ground -->
+        <path fill="#F7F3ED" d="M0,280 L0,270 L1440,270 L1440,280 Z"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Success Story -->
+  <section>
+    <div class="container">
+      <div class="success-banner">
+        <h3>Deschutes County Already Made History</h3>
+        <p>
+          In fall 2024, the <strong>Deschutes Civic Assembly on Youth Homelessness</strong> became the first-ever Tech-Enhanced Citizens' Assembly in the United States. Organized by COCAP, Healthy Democracy, and DemocracyNext, it proved that Central Oregon is ready for deliberative democracy.
+        </p>
+        <p>
+          30 randomly selected residents—representing all corners of the county and across the political spectrum—studied youth homelessness for five days at OSU-Cascades. They produced 23 policy recommendations, each achieving 75%+ supermajority support.
+        </p>
+        <div class="success-highlights">
+          <div class="success-highlight">
+            <span class="success-highlight-value">12,750</span>
+            <span class="success-highlight-label">households invited</span>
+          </div>
+          <div class="success-highlight">
+            <span class="success-highlight-value">5 days</span>
+            <span class="success-highlight-label">of deliberation</span>
+          </div>
+          <div class="success-highlight">
+            <span class="success-highlight-value">3</span>
+            <span class="success-highlight-label">government bodies received recommendations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <blockquote>
+          "It's the first time in my life that I've ever felt my voice mattered. I definitely came into this process a skeptic. So, thanks for giving me hope."
+        </blockquote>
+        <span class="quote-attribution">— Civic Assembly Participants, October 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is CIR -->
+  <section class="section-sand">
+    <div class="container">
+      <div class="section-header">
+        <h2>What is a Citizens' Initiative Review?</h2>
+        <p>The same deliberative model that made our Civic Assembly successful—applied to every county ballot measure.</p>
+      </div>
+
+      <div class="cir-grid">
+        <div class="cir-card">
+          <div class="cir-card-icon">🎲</div>
+          <h4>Random Selection</h4>
+          <p>20-24 registered voters randomly selected and demographically balanced to represent all of Deschutes County—urban and rural, young and old, all political perspectives.</p>
+        </div>
+        <div class="cir-card">
+          <div class="cir-card-icon">📖</div>
+          <h4>Deep Study</h4>
+          <p>Panelists spend 4-5 days studying the measure, hearing from advocates and opponents, questioning experts, and deliberating with each other.</p>
+        </div>
+        <div class="cir-card">
+          <div class="cir-card-icon">🤝</div>
+          <h4>Consensus Building</h4>
+          <p>The panel identifies key facts, weighs tradeoffs, and writes a balanced Citizens' Statement—including their collective recommendation.</p>
+        </div>
+        <div class="cir-card">
+          <div class="cir-card-icon">📬</div>
+          <h4>Voter Education</h4>
+          <p>The Statement appears in the voters' pamphlet sent to every household—trusted information from neighbors who did the homework for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oregon's Track Record -->
+  <section class="section-juniper">
+    <div class="container">
+      <div class="section-header">
+        <h2>Oregon Invented This—And It Works</h2>
+        <p>The CIR has been part of Oregon elections since 2010. Research shows it genuinely helps voters make better decisions.</p>
+      </div>
+
+      <div class="evidence-grid">
+        <div class="evidence-stat">
+          <span class="evidence-stat-value">6-10%</span>
+          <span class="evidence-stat-label">Opinion shift after reading CIR statements</span>
+        </div>
+        <div class="evidence-stat">
+          <span class="evidence-stat-value">25+ pts</span>
+          <span class="evidence-stat-label">Knowledge gain among panelists</span>
+        </div>
+        <div class="evidence-stat">
+          <span class="evidence-stat-value">80%</span>
+          <span class="evidence-stat-label">Trust CIR across party lines</span>
+        </div>
+        <div class="evidence-stat">
+          <span class="evidence-stat-value">15+ years</span>
+          <span class="evidence-stat-label">Proven Oregon track record</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The County Proposal -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>The Proposal for Deschutes County</h2>
+        <p>Fund citizen panels for county ballot measures by slightly reducing signature requirements—keeping costs manageable while adding real voter education.</p>
+      </div>
+
+      <div class="proposal-intro">
+        <p>
+          County initiatives in Oregon require signatures equal to <strong>6% of votes cast for governor</strong>. In Deschutes County, that's approximately <strong>6,200 signatures</strong>. At current rates ($12-15/signature), that costs petitioners $75-95K just to reach the ballot.
+        </p>
+      </div>
+
+      <div class="proposal-cards">
+        <div class="proposal-card current">
+          <h4>📝 Current System</h4>
+          <div class="stat-row">
+            <span class="stat-label">Signatures required</span>
+            <span class="stat-value">~6,200 (6%)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Cost per signature</span>
+            <span class="stat-value">$12-15</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Citizen panel</span>
+            <span class="stat-value">None</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Total cost</span>
+            <span class="stat-value">$75-95K</span>
+          </div>
+        </div>
+
+        <div class="proposal-card proposed">
+          <h4>🏛️ Proposed System</h4>
+          <div class="stat-row">
+            <span class="stat-label">Signatures required</span>
+            <span class="stat-value">~4,100 (4%)</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Signature cost</span>
+            <span class="stat-value">$50-65K</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">CIR panel funding</span>
+            <span class="stat-value">$50-75K</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">Total cost</span>
+            <span class="stat-value highlight">$100-140K</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="proposal-result">
+        <p>💡 Modest cost increase buys something signatures can't: an informed verdict from a representative jury of your neighbors.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why This Trade-Off -->
+  <section class="section-sand">
+    <div class="container">
+      <div class="section-header">
+        <h2>Why Reduce Signatures?</h2>
+        <p>Signature requirements test fundraising ability, not genuine public support. A citizen jury provides a real filter based on merit.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-box why-problem">
+          <h3>📝 What Signatures Test</h3>
+          <ul>
+            <li>Ability to pay $12-15 per signature</li>
+            <li>Access to professional petition gatherers</li>
+            <li>30-second pitch at a farmers market</li>
+            <li>Only "yes" responses—no way to oppose</li>
+            <li>Zero information about likely passage</li>
+          </ul>
+        </div>
+        <div class="why-box why-solution">
+          <h3>🏛️ What a Citizen Jury Tests</h3>
+          <ul>
+            <li>Can the measure survive informed scrutiny?</li>
+            <li>Representative sample of actual county voters</li>
+            <li>4-5 days of careful deliberation</li>
+            <li>Both supporters and opponents heard equally</li>
+            <li>6-10% opinion shift creates real consequences</li>
+          </ul>
+        </div>
+      </div>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>Signatures</th>
+            <th>Citizen Jury</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tests actual public support?</td>
+            <td><span class="cross">✗</span> Tests fundraising</td>
+            <td><span class="check">✓</span> Yes-or-no verdict</td>
+          </tr>
+          <tr>
+            <td>Allows opposition voice?</td>
+            <td><span class="cross">✗</span> Only "yes" votes</td>
+            <td><span class="check">✓</span> Both sides heard</td>
+          </tr>
+          <tr>
+            <td>Demographically representative?</td>
+            <td><span class="cross">✗</span> Self-selected</td>
+            <td><span class="check">✓</span> Stratified random sample</td>
+          </tr>
+          <tr>
+            <td>Informed decision?</td>
+            <td><span class="cross">✗</span> 30-second pitch</td>
+            <td><span class="check">✓</span> Days of study</td>
+          </tr>
+          <tr>
+            <td>Impacts election outcome?</td>
+            <td><span class="cross">✗</span> No effect</td>
+            <td><span class="check">✓</span> 6-10% opinion shift</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Implementation -->
+  <section>
+    <div class="container">
+      <div class="section-header">
+        <h2>How Deschutes County Would Implement This</h2>
+        <p>Building on existing COCAP infrastructure and relationships with Healthy Democracy.</p>
+      </div>
+
+      <div class="implementation-steps">
+        <div class="implementation-step">
+          <span class="step-number">1</span>
+          <h4>County Charter Amendment</h4>
+          <p>Modify county code to reduce signature requirement from 6% to 4% and require initiative petitioners to fund a CIR panel.</p>
+        </div>
+        <div class="implementation-step">
+          <span class="step-number">2</span>
+          <h4>Leverage COCAP</h4>
+          <p>Build on the existing infrastructure, relationships, and expertise developed through the 2024 Civic Assembly on Youth Homelessness.</p>
+        </div>
+        <div class="implementation-step">
+          <span class="step-number">3</span>
+          <h4>Healthy Democracy Partnership</h4>
+          <p>Contract with Healthy Democracy—the organization that has run Oregon's statewide CIR since 2010—to administer county panels.</p>
+        </div>
+        <div class="implementation-step">
+          <span class="step-number">4</span>
+          <h4>Voters' Pamphlet Integration</h4>
+          <p>Include CIR Citizens' Statements in the Deschutes County voters' pamphlet alongside existing measure information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="research" id="research">
+    <div class="container">
+      <div class="research-sources">
+        <h4>Research & Sources</h4>
+        <ul>
+          <li>Gastil, J., Knobloch, K., et al. (2018). <a href="https://journals.sagepub.com/doi/10.1177/1532673X17715620">"Assessing the Electoral Impact of the 2010 Oregon Citizens' Initiative Review."</a> <em>American Politics Research</em>, 46(3), 534-563.</li>
+          <li>Knobloch, K., et al. (2013). <a href="https://www.semanticscholar.org/paper/Did-They-Deliberate-Applying-an-Evaluative-Model-of-Knobloch-Gastil/107d07cb139da808023e6e5278605a5ed5c08bcb">"Did They Deliberate? Applying an Evaluative Model of Democratic Deliberation."</a> <em>Journal of Applied Communication Research</em>, 41(2), 105-125.</li>
+          <li>Gastil, J., et al. (2023). <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0288188">"Deliberative panels as a source of public knowledge."</a> <em>PLoS ONE</em>, 18(7).</li>
+          <li>Gastil, J. & Knobloch, K. (2020). <a href="https://global.oup.com/academic/product/hope-for-democracy-9780190084530"><em>Hope for Democracy: How Citizens Can Bring Reason Back into Politics</em></a>. Oxford University Press.</li>
+          <li>Deschutes Civic Assembly on Youth Homelessness: <a href="https://healthydemocracy.org/home/projects/deschutescivicassembly/">healthydemocracy.org</a></li>
+          <li>COCAP (Central Oregon Civic Action Project): <a href="https://cocap.us/">cocap.us</a></li>
+          <li>CIR Research Project (Penn State): <a href="https://sites.psu.edu/citizensinitiativereview/">sites.psu.edu/citizensinitiativereview</a></li>
+          <li>Healthy Democracy: <a href="https://healthydemocracy.org/home/services/cir/">healthydemocracy.org</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>
+        A proposal to bring the Citizens' Initiative Review to Deschutes County, Oregon.<br>
+        Building on Central Oregon's proven success with deliberative democracy.
+      </p>
+      <p style="margin-top: 14px;">Questions? <a href="mailto:cshentrup@gmail.com">Get in touch</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>
